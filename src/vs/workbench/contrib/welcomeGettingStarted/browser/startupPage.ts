@@ -30,6 +30,7 @@ import { TerminalCommandId } from '../../terminal/common/terminal.js';
 import { ILogService } from '../../../../platform/log/common/log.js';
 import { IContextKeyService } from '../../../../platform/contextkey/common/contextkey.js';
 import { AuxiliaryBarMaximizedContext } from '../../../common/contextkeys.js';
+import { BwatWelcomeInput } from '../../bwatWelcome/browser/bwatWelcomeInput.js';
 
 export const restoreWalkthroughsConfigurationKey = 'workbench.welcomePage.restorableWalkthroughs';
 export type RestoreWalkthroughsConfigurationValue = { folder: string; category?: string; step?: string };
@@ -140,7 +141,7 @@ export class StartupPageRunnerContribution extends Disposable implements IWorkbe
 				if (startupEditorSetting.value === 'readme') {
 					await this.openReadme();
 				} else if (startupEditorSetting.value === 'welcomePage' || startupEditorSetting.value === 'welcomePageInEmptyWorkbench') {
-					await this.openGettingStarted(true);
+					await this.openBwatWelcome();
 				} else if (startupEditorSetting.value === 'terminal') {
 					this.commandService.executeCommand(TerminalCommandId.CreateTerminalEditor);
 				}
@@ -213,6 +214,20 @@ export class StartupPageRunnerContribution extends Disposable implements IWorkbe
 				options,
 			});
 		}
+	}
+
+	private async openBwatWelcome() {
+		const editor = this.editorService.activeEditor;
+
+		// Ensure that the Bwat welcome editor won't get opened more than once
+		if (editor?.typeId === BwatWelcomeInput.ID || this.editorService.editors.some(e => e.typeId === BwatWelcomeInput.ID)) {
+			return;
+		}
+
+		this.editorService.openEditor({
+			resource: BwatWelcomeInput.RESOURCE,
+			options: { pinned: false }
+		});
 	}
 }
 

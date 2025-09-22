@@ -1,0 +1,146 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.bwat-welcome-page {
+	height: 100%;
+	width: 100%;
+	overflow: auto;
+	background: var(--vscode-editor-background);
+}
+
+.bwat-welcome-container {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-height: 100vh;
+	padding: 40px 20px;
+	box-sizing: border-box;
+}
+
+.bwat-logo-container {
+	margin-bottom: 40px;
+}
+
+.bwat-logo {
+	max-width: 300px;
+	height: auto;
+	display: block;
+}
+
+.bwat-message-container {
+	text-align: center;
+	margin-bottom: 60px;
+}
+
+.bwat-title {
+	font-size: 48px;
+	font-weight: 300;
+	color: var(--vscode-foreground);
+	margin: 0 0 16px 0;
+	line-height: 1.2;
+}
+
+.bwat-subtitle {
+	font-size: 24px;
+	font-weight: 400;
+	color: var(--vscode-descriptionForeground);
+	margin: 0;
+	line-height: 1.4;
+}
+
+.bwat-button-container {
+	margin-bottom: 40px;
+}
+
+.bwat-button-container .monaco-button {
+	font-size: 18px;
+	padding: 16px 48px;
+	border-radius: 8px;
+	font-weight: 500;
+	min-width: 200px;
+	background: linear-gradient(135deg, #FF8C42 0%, #FF6B9D 100%);
+	border: none;
+	color: white;
+	transition: all 0.3s ease;
+	cursor: pointer;
+}
+
+.bwat-button-container .monaco-button:hover {
+	background: linear-gradient(135deg, #FF7A2E 0%, #FF5B8A 100%);
+	transform: translateY(-2px);
+	box-shadow: 0 8px 16px rgba(255, 107, 157, 0.3);
+}
+
+.bwat-button-container .monaco-button:active {
+	transform: translateY(0);
+	box-shadow: 0 4px 8px rgba(255, 107, 157, 0.2);
+}
+
+/* Dark theme adjustments */
+.vs-dark .bwat-welcome-page {
+	background: var(--vscode-editor-background);
+}
+
+/* High contrast theme adjustments */
+.hc-black .bwat-welcome-page,
+.hc-light .bwat-welcome-page {
+	background: var(--vscode-editor-background);
+}
+
+.hc-black .bwat-button-container .monaco-button,
+.hc-light .bwat-button-container .monaco-button {
+	background: var(--vscode-button-background);
+	color: var(--vscode-button-foreground);
+	border: 1px solid var(--vscode-button-border);
+}
+
+.hc-black .bwat-button-container .monaco-button:hover,
+.hc-light .bwat-button-container .monaco-button:hover {
+	background: var(--vscode-button-hoverBackground);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+	.bwat-title {
+		font-size: 36px;
+	}
+
+	.bwat-subtitle {
+		font-size: 20px;
+	}
+
+	.bwat-logo {
+		max-width: 250px;
+	}
+
+	.bwat-button-container .monaco-button {
+		font-size: 16px;
+		padding: 14px 32px;
+		min-width: 160px;
+	}
+}
+
+@media (max-width: 480px) {
+	.bwat-welcome-container {
+		padding: 20px 16px;
+	}
+
+	.bwat-title {
+		font-size: 28px;
+	}
+
+	.bwat-subtitle {
+		font-size: 18px;
+	}
+
+	.bwat-logo {
+		max-width: 200px;
+	}
+
+	.bwat-message-container {
+		margin-bottom: 40px;
+	}
+}
